@@ -55,7 +55,7 @@ class Mosh_Services_Slider extends Widget_Base {
             'moshservicesslider', [
                 'label' => __( 'Create Service', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',

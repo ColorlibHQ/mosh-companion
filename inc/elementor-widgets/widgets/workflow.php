@@ -75,7 +75,7 @@ class Mosh_Workflow extends Widget_Base {
             'workflowcontent', [
                 'label' => __( 'Create Workflow', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',

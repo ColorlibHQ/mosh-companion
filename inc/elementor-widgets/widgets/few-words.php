@@ -330,7 +330,7 @@ class Mosh_Few_Words extends Widget_Base {
                             endif;
                             //
                             if( !empty( $settings['fewwords_desc'] ) ){
-                                echo mosh_get_textareahtml_output( $settings['fewwords_desc'] );
+                                echo mosh_get_textareahtml_output( mosh_companion_kses( $settings['fewwords_desc'] ) );
                             }
                             // Speaker Info
                             if( !empty( $settings['fewwords_speakername'] ) || !empty( $settings['fewwords_speakerdesig'] ) ):

@@ -62,8 +62,8 @@ if( $imagewidth ){
 $api = Wpzoom_Instagram_Widget_API::getInstance();
 
 $getitems = $api->get_items( $imagelimit, $imagewidth );
-$items = $getitems['items'];
-$username = $getitems['username'];
+$items = is_array( $getitems ) ? $getitems['items'] : array();
+$username = is_array( $getitems ) ? $getitems['username'] : '';
 
 ?>
     <div class="instagram-feeds">

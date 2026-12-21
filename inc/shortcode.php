@@ -68,6 +68,7 @@ function mosh_shortcode( $atts ) {
                 <?php 
                 $args = array(
                     'post_type'      => 'mosh-portfolio',
+                    'post_status'    => 'publish', // Without it the Elementor editor also lists other people's drafts.
                     'posts_per_page' => esc_html( $atts['limit'] ),
                 );
                 

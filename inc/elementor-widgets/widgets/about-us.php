@@ -378,7 +378,7 @@ class Mosh_About_Us extends Widget_Base {
 
                         // Descriptions
                         if( !empty( $settings['aboutus_desc'] ) ){
-                            echo mosh_get_textareahtml_output( $settings['aboutus_desc'] );
+                            echo mosh_get_textareahtml_output( mosh_companion_kses( $settings['aboutus_desc'] ) );
                         }
                         // Button
                         if( !empty( $settings['aboutus_btntitle'] ) &&  !empty( $settings['aboutus_btnurl']['url'] ) ){

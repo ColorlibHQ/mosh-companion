@@ -86,7 +86,7 @@ class Mosh_Features extends Widget_Base {
             'featureskill', [
                 'label' => __( 'Create Skill', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',
@@ -277,7 +277,7 @@ class Mosh_Features extends Widget_Base {
                     <div class="features-content">
                         <?php 
                         if( !empty( $settings['features_desc'] ) ){
-                            echo mosh_get_textareahtml_output( $settings['features_desc'] );
+                            echo mosh_get_textareahtml_output( mosh_companion_kses( $settings['features_desc'] ) );
                         }
                         ?>
                         <div class="features-progress-bar mt-50">

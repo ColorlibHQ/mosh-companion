@@ -85,7 +85,7 @@ class Mosh_Contact extends Widget_Base {
             'contactinfo', [
                 'label'         => __( 'Contact Info', 'mosh-companion' ),
                 'type'          => Controls_Manager::REPEATER,
-                'title_field'   => '{{{ label }}}',
+                'title_field'   => '{{ ( label || "" ).replace( /<[^>]*>/g, " " ) }}',
                 'fields'  => [
                     [
                         'name'        => 'label',
@@ -116,7 +116,7 @@ class Mosh_Contact extends Widget_Base {
             'socialmedia', [
                 'label'         => __( 'Social Media', 'mosh-companion' ),
                 'type'          => Controls_Manager::REPEATER,
-                'title_field'   => '{{{ label }}}',
+                'title_field'   => '{{ label }}',
                 'fields'  => [
                     [
                         'name'        => 'label',
@@ -286,7 +286,7 @@ class Mosh_Contact extends Widget_Base {
                         }
                         //
                         if( !empty( $settings['form_shortcode'] ) ){
-                            echo do_shortcode( $settings['form_shortcode'] );
+                            echo do_shortcode( mosh_companion_kses( $settings['form_shortcode'] ) );
                         }
                       
                         ?>
@@ -323,7 +323,7 @@ class Mosh_Contact extends Widget_Base {
                             }
                             //
                             if( !empty( $contactinfo['label'] ) ){
-                                echo mosh_get_textareahtml_output( $contactinfo['label'] );
+                                echo mosh_get_textareahtml_output( mosh_companion_kses( $contactinfo['label'] ) );
                             }
                             ?>
                         </div>

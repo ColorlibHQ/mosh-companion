@@ -69,7 +69,7 @@ class Mosh_Features_Vtwo extends Widget_Base {
             'features', [
                 'label' => __( 'Create Features', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',

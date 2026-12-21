@@ -55,7 +55,7 @@ class Mosh_Hero extends Widget_Base {
             'moshslider', [
                 'label' => __( 'Create slider', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',

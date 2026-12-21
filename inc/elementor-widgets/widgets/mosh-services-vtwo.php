@@ -55,7 +55,7 @@ class Mosh_Servicesvtwo extends Widget_Base {
             'moshservices', [
                 'label' => __( 'Create Service', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',

@@ -38,6 +38,23 @@ function mosh_section_heading( $title = '', $subtitle = '' ) {
 add_action( 'wp_enqueue_scripts', 'mosh_companion_frontend_scripts' );
 function mosh_companion_frontend_scripts() {
 
-	wp_enqueue_script( 'mosh-companion-script', plugins_url( '../js/loadmore-ajax.js', __FILE__ ), array( 'jquery' ), '1.0', true );
+	wp_enqueue_script( 'mosh-companion-script', plugins_url( '../js/loadmore-ajax.js', __FILE__ ), array( 'jquery' ), MOSH_COMPANION_VERSION, true );
 
+}
+
+/**
+ * Filter the rich text of the Elementor widgets.
+ *
+ * The theme's mosh_get_textareahtml_output() formats text and does not sanitize it.
+ * Allows what a post may contain, plus iframes such as an embedded map. Run it
+ * before shortcodes are expanded, so that contact forms stay intact.
+ *
+ * @param string $html Text from a widget setting.
+ * @return string
+ */
+function mosh_companion_kses( $html ) {
+	$allowed           = wp_kses_allowed_html( 'post' );
+	$allowed['iframe'] = array_fill_keys( array( 'src', 'width', 'height', 'style', 'class', 'title', 'name', 'frameborder', 'scrolling', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy' ), true );
+
+	return wp_kses( (string) $html, $allowed );
 }

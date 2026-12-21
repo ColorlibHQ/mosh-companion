@@ -84,7 +84,7 @@ class Mosh_Team_Member extends Widget_Base {
             'teamslider', [
                 'label' => __( 'Create Team Member', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',
