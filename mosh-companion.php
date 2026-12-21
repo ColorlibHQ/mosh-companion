@@ -3,10 +3,9 @@
 * Plugin Name:          Mosh Companion
 * Plugin URI:           https://colorlib.com/wp/themes/mosh/
 * Description:          Mosh Companion is a companion for Mosh theme.
-* Version:              1.0
+* Version:              1.0.2
 * Author:               Colorlib
 * Author URI:           https://colorlib.com/
-* Tested up to:         5.1
 * Requires:             4.6 or higher
 * License:              GPLv3 or later
 * License URI:          http://www.gnu.org/licenses/gpl-3.0.html
@@ -41,7 +40,7 @@ if( !defined( 'WPINC' ) ){
 
 // Define version constant
 if( !defined( 'MOSH_COMPANION_VERSION' ) ){
-    define( 'MOSH_COMPANION_VERSION', '1.0' );
+    define( 'MOSH_COMPANION_VERSION', '1.0.2' );
 }
 
 // Define dir path constant

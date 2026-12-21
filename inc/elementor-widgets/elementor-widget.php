@@ -303,7 +303,7 @@ if ( !class_exists( 'Mosh_El_Widgets' ) ) {
             // mailchimp validate js
             wp_register_script( 'mc-validate', '//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js' );
             // owl carousel js
-            wp_enqueue_script( 'owl-carousel', plugins_url( 'assets/js/owl.carousel.min.js', __FILE__ ), array('jquery'), '1.1.3', true );
+            wp_enqueue_script( 'owl-carousel', plugins_url( 'assets/js/owl.carousel.min.js', __FILE__ ), array('jquery'), MOSH_COMPANION_VERSION, true );
             // barfillerr js
             wp_enqueue_script( 'barfiller', plugins_url( 'assets/js/barfiller.js', __FILE__ ), array('jquery'), '1.0.1', true );
             // youtube background js
@@ -317,13 +317,13 @@ if ( !class_exists( 'Mosh_El_Widgets' ) ) {
             // imagesLoaded js
             wp_enqueue_script( 'imagesLoaded', plugins_url( 'assets/js/imagesLoaded.js', __FILE__ ), array('jquery'), '4.1.3', true );
             // isotope js
-            wp_enqueue_script( 'isotope', plugins_url( 'assets/js/isotope.js', __FILE__ ), array('jquery'), '3.0.2', true );
+            wp_enqueue_script( 'isotope', plugins_url( 'assets/js/isotope.js', __FILE__ ), array('jquery'), MOSH_COMPANION_VERSION, true );
             // plugins js
             wp_register_script( 'plugins', plugins_url( 'assets/js/plugins.js', __FILE__ ), array('jquery'), '1.0.0', true );
             // map active js
             wp_register_script( 'mosh-map-active', plugins_url( 'assets/js/map-active.js', __FILE__ ), array('jquery'), '1.0', true );
             // mosh companion main js
-            wp_enqueue_script( 'mosh-companion', plugins_url( 'assets/js/mosh-companion-main.js', __FILE__ ), array('jquery'), '1.0', true );
+            wp_enqueue_script( 'mosh-companion', plugins_url( 'assets/js/mosh-companion-main.js', __FILE__ ), array('jquery'), MOSH_COMPANION_VERSION, true );
 
 
         }
@@ -389,7 +389,8 @@ if ( !class_exists( 'Mosh_El_Widgets' ) ) {
          * @access private
          */
         private function include_widgets() {
-            
+
+            require_once MOSH_COMPANION_EW_DIR_PATH . 'scheme-compat.php';
             require_once MOSH_COMPANION_EW_DIR_PATH . 'widgets/mosh-hero.php';
             require_once MOSH_COMPANION_EW_DIR_PATH . 'widgets/mosh-services-slider.php';
             require_once MOSH_COMPANION_EW_DIR_PATH . 'widgets/call-to-action.php';

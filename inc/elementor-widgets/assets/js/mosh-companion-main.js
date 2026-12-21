@@ -134,6 +134,10 @@
             // filter items on button click
             $('.portfolio-menu').on('click', 'p', function () {
                 var filterValue = $(this).attr('data-filter');
+                // "*" or one class only: Isotope hands this to jQuery, which also accepts HTML.
+                if (!/^(\*|\.[\w%-]+)$/.test(filterValue)) {
+                    return;
+                }
                 $grid.isotope({
                     filter: filterValue
                 });
@@ -175,7 +179,7 @@
             var $this = $(this);
             $this.YTPlayer({
                 fitToBackground: true,
-                videoId: $this.data('videoid')
+                videoId: $this.attr('data-videoid') // .data() would turn JSON into an object
             });
         });
     }

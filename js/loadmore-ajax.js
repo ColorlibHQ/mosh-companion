@@ -3,6 +3,12 @@
 
     //  Portfolio load more button Ajax
     
+    // Only the portfolio shortcode prints this object. Without it, an element of the
+    // page that has the same id would take its place.
+    if( typeof portfolioloadajax === 'undefined' || typeof portfolioloadajax.action_url !== 'string' ){
+        return;
+    }
+
     var $loadbutton = $( '.loadAjax' );
     if( $loadbutton.length ){
         
