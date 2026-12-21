@@ -35,7 +35,7 @@
 	<wp:base_site_url>http://spondan.com/mosh</wp:base_site_url>
 	<wp:base_blog_url>http://spondan.com/mosh</wp:base_blog_url>
 
-	<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[spn2]]></wp:author_login><wp:author_email><![CDATA[a@gmail.com]]></wp:author_email><wp:author_display_name><![CDATA[spn2]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+	<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[spn2]]></wp:author_login><wp:author_email><![CDATA[demo@example.com]]></wp:author_email><wp:author_display_name><![CDATA[spn2]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
 
 	<wp:category>
 		<wp:term_id>5</wp:term_id>
@@ -3439,7 +3439,7 @@ Message Body:
 
 -- 
 This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)
-a@gmail.com
+[_site_admin_email]
 Reply-To: [your-email]
 
 0
@@ -3453,7 +3453,7 @@ Message Body:
 -- 
 This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)
 [your-email]
-Reply-To: a@gmail.com
+Reply-To: [_site_admin_email]
 
 0
 0
@@ -3505,7 +3505,7 @@ Message Body:
 [your-message]
 
 -- 
-This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)";s:9:"recipient";s:11:"a@gmail.com";s:18:"additional_headers";s:22:"Reply-To: [your-email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
+This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)";s:9:"recipient";s:19:"[_site_admin_email]";s:18:"additional_headers";s:22:"Reply-To: [your-email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_mail_2]]></wp:meta_key>
@@ -3513,7 +3513,7 @@ This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)";s:9:
 [your-message]
 
 -- 
-This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)";s:9:"recipient";s:12:"[your-email]";s:18:"additional_headers";s:21:"Reply-To: a@gmail.com";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
+This e-mail was sent from a contact form on Mosh (http://spondan.com/mosh)";s:9:"recipient";s:12:"[your-email]";s:18:"additional_headers";s:29:"Reply-To: [_site_admin_email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_messages]]></wp:meta_key>
