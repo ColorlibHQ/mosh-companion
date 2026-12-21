@@ -55,12 +55,13 @@ You can still use Companion theme without this plugin but you won't be able to i
 
 = 1.0.2 =
 * Security: a contributor could place content in a post that ran a script through the portfolio, the carousels or the load more button of this plugin.
-* Security: the newsletter form loads the MailChimp script only for MailChimp addresses. Any other form address could make it run foreign code. Such forms are now sent the normal way.
-* Security: rich text and shortcode fields of the widgets are filtered. Script, style and form tags pasted into them are no longer shown; embedded maps and contact form shortcodes still work.
+* Security: the newsletter form loads the MailChimp script only for MailChimp sign-up addresses. Any other form address could make it run foreign code. Such forms are now sent the normal way.
+* Security: rich text and shortcode fields of the widgets are filtered. Scripts, styles and forms pasted into them are removed; embedded maps, videos and contact form shortcodes still work.
 * Security: the demo content no longer contains an Instagram token and a Google Maps key. If you imported the demo before, enter your own keys in the Customizer.
 * Security: the contact form of the demo content sent its messages to a private address. It now uses the administrator address of your site. If you imported the demo before, check the "To" address under Contact > Contact Forms > Mail.
 * Fixed: a fatal error with Elementor 3.26 and later.
-* Fixed: the Instagram widget asked Instagram on every page view. The answer is now kept for 30 minutes, errors for 10 minutes.
+* Fixed: the demo import found none of its images. They are on a working address again.
+* Fixed: the Instagram widget no longer sends a request on every page view.
 * Fixed: quotes in the Contact Info widget were shown with a backslash. Remove the backslashes from texts you saved before once.
 * Fixed: the Latest Post widget changed the current post for everything after it.
 

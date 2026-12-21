@@ -72,6 +72,22 @@ foreach ( $lab_m[1] as $lab_v ) {
 	$lab_to[] = is_array( $lab_v ) ? $lab_v['recipient'] : 'unreadable';
 }
 lab_check( '[fix] demo: every contact form writes to the site administrator', $lab_to && array( '[_site_admin_email]' ) === array_values( array_unique( $lab_to ) ) );
+lab_check( '[fix] demo: no contact form sends from a foreign domain', ! preg_match( '/wordpress@(?!example\.com)/', $lab_xml ) );
+lab_check( '[fix] demo: nothing is loaded from the old demo domain', false === strpos( $lab_xml . file_get_contents( $lab_demo . 'mosh-widgets-demo.json' ) . file_get_contents( $lab_demo . 'mosh-customizer.dat' ), 'spondan.com' ) );
+
+// The import gives those forms a sender on this site's domain.
+if ( ! class_exists( 'WPCF7_ContactFormTemplate' ) ) {
+	eval( 'class WPCF7_ContactFormTemplate { static function from_email() { return "wordpress@this-site.test"; } }' );
+}
+$lab_id   = wp_insert_post( array( 'post_type' => 'wpcf7_contact_form', 'post_title' => 'Lab', 'post_status' => 'publish' ) );
+$lab_mail = array( 'sender' => '[your-name] <wordpress@example.com>', 'body' => "It's a \\ \"test\"" );
+update_post_meta( $lab_id, '_mail', wp_slash( $lab_mail ) );
+if ( function_exists( $lab_name . '_set_demo_form_sender' ) ) {
+	call_user_func( $lab_name . '_set_demo_form_sender' );
+}
+$lab_mail['sender'] = '[your-name] <' . WPCF7_ContactFormTemplate::from_email() . '>';
+lab_check( '[fix] demo: the imported form gets a sender of this site, and nothing else changes', $lab_mail === get_post_meta( $lab_id, '_mail', true ), get_post_meta( $lab_id, '_mail', true ) );
+wp_delete_post( $lab_id, true );
 
 // Elementor 3.26 removed two classes that the widgets use.
 $lab_bad = array();
@@ -99,18 +115,22 @@ $lab_html = lab_widget( 'mosh-contact', array( 'form_shortcode' => '[lab_form]<f
 lab_check( '[fix] contact: tags that a post may not contain are removed', false === strpos( $lab_html, 'data-marker' ) );
 lab_check( 'contact: shortcodes still print their form', 2 === substr_count( $lab_html, '<form class="lab">' ), $lab_html );
 lab_check( 'contact: an embedded map is kept', false !== strpos( $lab_html, '<iframe src="https://example.com/map"' ) );
+$lab_html = lab_widget( 'mosh-contact', array( 'form_shortcode' => '', 'contactinfo' => array( array( 'label' => '<p>Hi</p><style>.lab-code{color:red}</style><script>var labCode=1;</script><a href="whatsapp://send?phone=1">chat</a> <video controls><source src="https://example.com/a.mp4" type="video/mp4"></video>' ) ) ) );
+lab_check( 'contact: code between style and script tags does not show as text', false === strpos( strip_tags( preg_replace( '@<(script|style)[^>]*>.*?</\\1>@si', '', $lab_html ) ), 'lab' ), $lab_html );
+lab_check( 'contact: messenger links and videos are kept', false !== strpos( $lab_html, 'href="whatsapp://send?phone=1"' ) && false !== strpos( $lab_html, '<source src="https://example.com/a.mp4"' ), $lab_html );
 
 // MailChimp's script asks the form address for a script.
 $lab_mc = static function ( $url ) {
 	wp_dequeue_script( 'mc-validate' );
 	wp_register_script( 'mc-validate', 'https://example.com/x.js', array(), '1', true );
 	$html = lab_widget( 'mosh-subscribe', array( 'acurl' => array( 'url' => $url ) ) );
-	return array( wp_script_is( 'mc-validate', 'enqueued' ), false !== strpos( $html, 'action="' . esc_url( $url ) . '"' ) );
+	// MailChimp's script takes the first form of the page with this id, so no other form may have it.
+	return array( wp_script_is( 'mc-validate', 'enqueued' ), false !== strpos( $html, 'action="' . esc_url( trim( $url ) ) . '"' ), false !== strpos( $html, '"mc-embedded-subscribe-form"' ) );
 };
-lab_check( 'newsletter: a MailChimp address gets the MailChimp script', array( true, true ) === $lab_mc( 'https://lab.us1.list-manage.com/subscribe/post?u=1&id=2' ) );
-lab_check( 'newsletter: numbered MailChimp hosts too', array( true, true ) === $lab_mc( '//lab.us1.list-manage1.com/subscribe/post?u=1' ) );
-foreach ( array( 'https://example.com/signup', 'https://list-manage.com.example.com/x', 'https://example.com/.list-manage.com' ) as $lab_u ) {
-	lab_check( "[fix] newsletter: $lab_u does not", array( false, true ) === $lab_mc( $lab_u ), $lab_mc( $lab_u ) );
+lab_check( 'newsletter: a MailChimp address gets the MailChimp script', array( true, true, true ) === $lab_mc( ' https://lab.us1.list-manage.com/subscribe/post?u=1&id=2' ) );
+lab_check( 'newsletter: numbered MailChimp hosts too', array( true, true, true ) === $lab_mc( '//lab.us1.list-manage1.com/subscribe/post?u=1' ) );
+foreach ( array( 'https://example.com/signup', 'https://list-manage.com.example.com/x', 'https://example.com/.list-manage.com', 'https://lab.us1.list-manage.com/track/click?u=1&id=2' ) as $lab_u ) {
+	lab_check( "[fix] newsletter: $lab_u does not", array( false, true, false ) === $lab_mc( $lab_u ), $lab_mc( $lab_u ) );
 }
 
 // Drafts. The Elementor editor renders widgets in an admin request.
