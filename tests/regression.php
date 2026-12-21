@@ -129,7 +129,7 @@ $lab_mc = static function ( $url ) {
 };
 lab_check( 'newsletter: a MailChimp address gets the MailChimp script', array( true, true, true ) === $lab_mc( ' https://lab.us1.list-manage.com/subscribe/post?u=1&id=2' ) );
 lab_check( 'newsletter: numbered MailChimp hosts too', array( true, true, true ) === $lab_mc( '//lab.us1.list-manage1.com/subscribe/post?u=1' ) );
-foreach ( array( 'https://example.com/signup', 'https://list-manage.com.example.com/x', 'https://example.com/.list-manage.com', 'https://lab.us1.list-manage.com/track/click?u=1&id=2' ) as $lab_u ) {
+foreach ( array( 'https://example.com/signup', 'https://list-manage.com.example.com/x', 'https://example.com/.list-manage.com', 'https://lab.us1.list-manage.com/track/click?u=1&id=2', 'https://lab.list-manage12.com/subscribe/post?u=1' ) as $lab_u ) {
 	lab_check( "[fix] newsletter: $lab_u does not", array( false, true, false ) === $lab_mc( $lab_u ), $lab_mc( $lab_u ) );
 }
 

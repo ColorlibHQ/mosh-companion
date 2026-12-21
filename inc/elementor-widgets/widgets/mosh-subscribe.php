@@ -324,7 +324,7 @@ class Mosh_Subscribe extends Widget_Base {
                         // MailChimp's script loads the answer of the form address as a script. So it may
                         // only run for MailChimp's sign-up address, and only that form gets the id that the
                         // script looks for. Other forms are sent the normal way and checked by the browser.
-                        $mailchimp   = preg_match( '/\.list-manage\d*\.com$/i', (string) wp_parse_url( $url, PHP_URL_HOST ) )
+                        $mailchimp   = preg_match( '/\.list-manage[1-9]?\.com$/i', (string) wp_parse_url( $url, PHP_URL_HOST ) )
                             && preg_match( '#^/subscribe/post/?$#', (string) wp_parse_url( $url, PHP_URL_PATH ) );
                         $formattr    = '';
                         if( $mailchimp ){
