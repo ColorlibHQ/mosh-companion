@@ -49,15 +49,30 @@ add_action( 'wp_ajax_mosh_portfolio_ajax', 'mosh_portfolio_ajax' );
 add_action( 'wp_ajax_nopriv_mosh_portfolio_ajax', 'mosh_portfolio_ajax' );
 function mosh_portfolio_ajax( ){
 
+	// The page sends its own portfolio items back, and page caches rule out a nonce. So take
+	// only the expected shape, escape all of it, and do not answer as an HTML page.
+	header( 'Content-Type: text/plain; charset=' . get_option( 'blog_charset' ) );
+
 	ob_start();
 
-	if( !empty( $_POST['elsettings'] ) ):
+	if( !empty( $_POST['elsettings'] ) && is_array( $_POST['elsettings'] ) ):
 
 
-		$items = array_slice( $_POST['elsettings'], $_POST['postNumber'] );
+		$offset = isset( $_POST['postNumber'] ) && is_scalar( $_POST['postNumber'] ) ? absint( $_POST['postNumber'] ) : 0;
+		$items  = array_slice( wp_unslash( $_POST['elsettings'] ), $offset );
 
 	    $i = 0;
 	    foreach( $items as $val ):
+
+	    if( !is_array( $val ) ){
+	        continue;
+	    }
+	    foreach( array( 'label', 'title', 'sub-title', 'sub-title-url' ) as $key ){
+	        $val[$key] = isset( $val[$key] ) && is_scalar( $val[$key] ) ? (string) $val[$key] : '';
+	    }
+	    if( !isset( $val['img']['url'] ) || !is_string( $val['img']['url'] ) ){
+	        $val['img'] = array( 'url' => '' );
+	    }
 
 	    $tagclass = sanitize_title_with_dashes( $val['label'] );
 	    $i++;
@@ -103,4 +118,21 @@ function mosh_portfolio_ajax( ){
 	endif;
 	echo ob_get_clean();
 	die();
+}
+
+/**
+ * Filter the rich text of the Elementor widgets.
+ *
+ * The theme's mosh_get_textareahtml_output() formats text and does not sanitize it.
+ * Allows what a post may contain, plus iframes such as an embedded map. Run it
+ * before shortcodes are expanded, so that contact forms stay intact.
+ *
+ * @param string $html Text from a widget setting.
+ * @return string
+ */
+function mosh_companion_kses( $html ) {
+	$allowed           = wp_kses_allowed_html( 'post' );
+	$allowed['iframe'] = array_fill_keys( array( 'src', 'width', 'height', 'style', 'class', 'title', 'name', 'frameborder', 'scrolling', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy' ), true );
+
+	return wp_kses( (string) $html, $allowed );
 }

@@ -141,7 +141,7 @@ class Mosh_Portfolio extends Widget_Base {
             'portfolios_rept', [
                 'label'         => __( 'Create Portfolios', 'mosh-companion' ),
                 'type'          => Controls_Manager::REPEATER,
-                'title_field'   => '{{{ label }}}',
+                'title_field'   => '{{ label }}',
                 'fields' => [
                     [
                         'name'        => 'label',
@@ -410,7 +410,7 @@ class Mosh_Portfolio extends Widget_Base {
 
             </div>
             <?php 
-            if( !empty( $settings['loadbtnswitch'] ) && $totalItems > $settings['itemsnumber']  ):
+            if( !empty( $settings['loadbtnswitch'] ) && !empty( $settings['itemsnumber'] ) && $totalItems > $settings['itemsnumber'] ):
             ?>
             <div class="col-12 text-center mt-100">
                 <a href="#" class="btn loadAjax mosh-btn"><?php esc_html_e( 'Load More', 'mosh-companion' ); ?></a>

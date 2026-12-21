@@ -267,9 +267,6 @@ class Mosh_Subscribe extends Widget_Base {
 
 	protected function render() {
 
-    // mc validation
-    wp_enqueue_script( 'mc-validate');
-            
 
     $settings = $this->get_settings();
     $overlay = '';
@@ -317,6 +314,11 @@ class Mosh_Subscribe extends Widget_Base {
  
                         // Action url 
                         $url         = ( !empty( $settings['acurl']['url'] ) ) ? $settings['acurl']['url'] : '';
+                        // MailChimp's script loads the answer of the form address as a script, so it
+                        // may only run for MailChimp addresses. Other forms are sent the normal way.
+                        if( preg_match( '/\.list-manage\d*\.com$/i', (string) wp_parse_url( $url, PHP_URL_HOST ) ) ){
+                            wp_enqueue_script( 'mc-validate' );
+                        }
                         $placeholder = ( !empty( $settings['placetext'] ) ) ? $settings['placetext'] : '';
                         $btntext     = ( !empty( $settings['btntext'] ) ) ? $settings['btntext'] : '';
                         ?>

@@ -69,7 +69,7 @@ class Mosh_Features_Vtwo extends Widget_Base {
             'features', [
                 'label' => __( 'Create Features', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',
@@ -340,7 +340,6 @@ class Mosh_Features_Vtwo extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(), [
 				'name' => 'typography_desc',
-				'scheme' => Scheme_Typography::TYPOGRAPHY_1,
 				'selector' => '{{WRAPPER}} .single-feature-area .feature-content p',
 			]
 		);
@@ -403,7 +402,6 @@ class Mosh_Features_Vtwo extends Widget_Base {
         $this->add_group_control(
             Group_Control_Typography::get_type(), [
                 'name' => 'typography_btn',
-                'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                 'selector' => '{{WRAPPER}} .mosh-about-us-content a.mosh-btn',
             ]
         );

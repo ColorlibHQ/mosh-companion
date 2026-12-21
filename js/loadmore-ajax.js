@@ -24,7 +24,8 @@
 
         //  Portfolio load more button Ajax
         var loadbuttons = document.querySelectorAll('.loadAjax');
-        if (!UI || !portfolioloadajax || !loadbuttons.length) return;
+        // An element of the page with this id must not take the object's place.
+        if (!UI || !portfolioloadajax || typeof portfolioloadajax.action_url !== 'string' || !loadbuttons.length) return;
 
         var postNumber = portfolioloadajax.postNumber,
             Incr = 0;

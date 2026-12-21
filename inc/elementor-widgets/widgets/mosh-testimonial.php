@@ -78,7 +78,7 @@ class Mosh_Testimonial extends Widget_Base {
             'moshtestimonial', [
                 'label'         => __( 'Create Quote', 'mosh-companion' ),
                 'type'          => Controls_Manager::REPEATER,
-                'title_field'   => '{{{ label }}}',
+                'title_field'   => '{{ label }}',
                 'fields'  => [
                     [
                         'name'        => 'label',

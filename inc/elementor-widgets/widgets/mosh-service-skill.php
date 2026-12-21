@@ -89,7 +89,7 @@ class Mosh_Service_Skill extends Widget_Base {
             'serviceskill', [
                 'label'         => __( 'Create Service Skill', 'mosh-companion' ),
                 'type'          => Controls_Manager::REPEATER,
-                'title_field'   => '{{{ label }}}',
+                'title_field'   => '{{ label }}',
                 'fields' => [
                     [
                         'name'        => 'label',
@@ -240,7 +240,7 @@ class Mosh_Service_Skill extends Widget_Base {
                         ?>
                         <div class="skills-text d-flex">
                             <?php 
-                            echo mosh_get_textareahtml_output( $settings['services_desc'] );
+                            echo mosh_get_textareahtml_output( mosh_companion_kses( $settings['services_desc'] ) );
                             ?>
                         </div>
                         <?php 
