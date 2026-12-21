@@ -46,15 +46,19 @@ function mosh_companion_frontend_scripts() {
  * Filter the rich text of the Elementor widgets.
  *
  * The theme's mosh_get_textareahtml_output() formats text and does not sanitize it.
- * Allows what a post may contain, plus iframes such as an embedded map. Run it
- * before shortcodes are expanded, so that contact forms stay intact.
+ * Allows what a post may contain, plus embedded maps and players and the links of
+ * messengers. Run it before shortcodes are expanded, so that contact forms stay intact.
  *
  * @param string $html Text from a widget setting.
  * @return string
  */
 function mosh_companion_kses( $html ) {
 	$allowed           = wp_kses_allowed_html( 'post' );
-	$allowed['iframe'] = array_fill_keys( array( 'src', 'width', 'height', 'style', 'class', 'title', 'name', 'frameborder', 'scrolling', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy' ), true );
+	$allowed['iframe'] = array_fill_keys( array( 'src', 'width', 'height', 'style', 'class', 'title', 'name', 'frameborder', 'scrolling', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy', 'id' ), true );
+	$allowed['source'] = array_fill_keys( array( 'src', 'type', 'media', 'srcset', 'sizes' ), true );
 
-	return wp_kses( (string) $html, $allowed );
+	// wp_kses() removes only the tags. Without this the code between them would show as text.
+	$html = preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) $html );
+
+	return wp_kses( $html, $allowed, array_merge( wp_allowed_protocols(), array( 'skype', 'whatsapp', 'viber', 'tg' ) ) );
 }
