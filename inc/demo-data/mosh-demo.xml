@@ -3201,7 +3201,7 @@ Message Body:
 
 -- 
 This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)
-aigars.silkalns@gmail.com
+[_site_admin_email]
 Reply-To: [your-email]
 
 0
@@ -3215,7 +3215,7 @@ Message Body:
 -- 
 This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)
 [your-email]
-Reply-To: aigars.silkalns@gmail.com
+Reply-To: [_site_admin_email]
 
 0
 0
@@ -3267,7 +3267,7 @@ Message Body:
 [your-message]
 
 -- 
-This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)";s:9:"recipient";s:25:"aigars.silkalns@gmail.com";s:18:"additional_headers";s:22:"Reply-To: [your-email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
+This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)";s:9:"recipient";s:19:"[_site_admin_email]";s:18:"additional_headers";s:22:"Reply-To: [your-email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_mail_2]]></wp:meta_key>
@@ -3275,7 +3275,7 @@ This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)";s:
 [your-message]
 
 -- 
-This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)";s:9:"recipient";s:12:"[your-email]";s:18:"additional_headers";s:35:"Reply-To: aigars.silkalns@gmail.com";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
+This e-mail was sent from a contact form on mosh (https://colorlib.com/mosh)";s:9:"recipient";s:12:"[your-email]";s:18:"additional_headers";s:29:"Reply-To: [_site_admin_email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_messages]]></wp:meta_key>
@@ -3438,7 +3438,7 @@ Message Body:
 
 -- 
 This e-mail was sent from a contact form on Mosh (https://colorlib.com/mosh)
-a@gmail.com
+[_site_admin_email]
 Reply-To: [your-email]
 
 0
@@ -3452,7 +3452,7 @@ Message Body:
 -- 
 This e-mail was sent from a contact form on Mosh (https://colorlib.com/mosh)
 [your-email]
-Reply-To: a@gmail.com
+Reply-To: [_site_admin_email]
 
 0
 0
@@ -3497,22 +3497,22 @@ The field is too short.]]></content:encoded>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_mail]]></wp:meta_key>
-			<wp:meta_value><![CDATA[a:8:{s:7:"subject";s:21:"Mosh "[your-subject]"";s:6:"sender";s:35:"[your-name] <wordpress@spondan.com>";s:4:"body";s:166:"From: [your-name] <[your-email]>
+			<wp:meta_value><![CDATA[a:8:{s:7:"subject";s:21:"Mosh "[your-subject]"";s:6:"sender";s:35:"[your-name] <wordpress@spondan.com>";s:4:"body";s:168:"From: [your-name] <[your-email]>
 Subject: [your-subject]
 
 Message Body:
 [your-message]
 
 -- 
-This e-mail was sent from a contact form on Mosh (https://colorlib.com/mosh)";s:9:"recipient";s:11:"a@gmail.com";s:18:"additional_headers";s:22:"Reply-To: [your-email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
+This e-mail was sent from a contact form on Mosh (https://colorlib.com/mosh)";s:9:"recipient";s:19:"[_site_admin_email]";s:18:"additional_headers";s:22:"Reply-To: [your-email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_mail_2]]></wp:meta_key>
-			<wp:meta_value><![CDATA[a:9:{s:6:"active";b:0;s:7:"subject";s:21:"Mosh "[your-subject]"";s:6:"sender";s:28:"Mosh <wordpress@spondan.com>";s:4:"body";s:108:"Message Body:
+			<wp:meta_value><![CDATA[a:9:{s:6:"active";b:0;s:7:"subject";s:21:"Mosh "[your-subject]"";s:6:"sender";s:28:"Mosh <wordpress@spondan.com>";s:4:"body";s:110:"Message Body:
 [your-message]
 
 -- 
-This e-mail was sent from a contact form on Mosh (https://colorlib.com/mosh)";s:9:"recipient";s:12:"[your-email]";s:18:"additional_headers";s:21:"Reply-To: a@gmail.com";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
+This e-mail was sent from a contact form on Mosh (https://colorlib.com/mosh)";s:9:"recipient";s:12:"[your-email]";s:18:"additional_headers";s:29:"Reply-To: [_site_admin_email]";s:11:"attachments";s:0:"";s:8:"use_html";i:0;s:13:"exclude_blank";i:0;}]]></wp:meta_value>
 		</wp:postmeta>
 		<wp:postmeta>
 			<wp:meta_key><![CDATA[_messages]]></wp:meta_key>
