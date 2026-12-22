@@ -384,11 +384,11 @@ public function update( $new_instance, $old_instance ) {
 $instance = array();
 $instance['title'] 	         = ( ! empty( $new_instance['title'] ) ) ? strip_tags( $new_instance['title'] ) : '';
 $instance['addressicon']     = ( ! empty( $new_instance['addressicon'] ) ) ? strip_tags( $new_instance['addressicon'] ) : '';
-$instance['address']         = ( ! empty( $new_instance['address'] ) ) ? wp_filter_post_kses( $new_instance['address'] ) : '';
+$instance['address']         = ( ! empty( $new_instance['address'] ) ) ? wp_kses_post( $new_instance['address'] ) : '';
 $instance['pnumbericon']     = ( ! empty( $new_instance['pnumbericon'] ) ) ? strip_tags( $new_instance['pnumbericon'] ) : '';
-$instance['pnumber']         = ( ! empty( $new_instance['pnumber'] ) ) ? wp_filter_post_kses( $new_instance['pnumber'] ) : '';
+$instance['pnumber']         = ( ! empty( $new_instance['pnumber'] ) ) ? wp_kses_post( $new_instance['pnumber'] ) : '';
 $instance['emailicon']       = ( ! empty( $new_instance['emailicon'] ) ) ? strip_tags( $new_instance['emailicon'] ) : '';
-$instance['email']           = ( ! empty( $new_instance['email'] ) ) ?  wp_filter_post_kses( $new_instance['email'] )  : '';
+$instance['email']           = ( ! empty( $new_instance['email'] ) ) ?  wp_kses_post( $new_instance['email'] )  : '';
 
 return $instance;
 }

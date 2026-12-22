@@ -74,7 +74,7 @@ class Mosh_Clients extends Widget_Base {
             'clients', [
                 'label' => __( 'Clients Logo', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => 'Client Info',
                 'fields' => [
                     [
                         'name' => 'label',

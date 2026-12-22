@@ -55,7 +55,7 @@ class Mosh_Counter extends Widget_Base {
             'counter', [
                 'label' => __( 'Create Counter', 'mosh-companion' ),
                 'type' => Controls_Manager::REPEATER,
-                'title_field' => '{{{ label }}}',
+                'title_field' => '{{ label }}',
                 'fields' => [
                     [
                         'name' => 'label',

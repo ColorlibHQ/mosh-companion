@@ -98,6 +98,7 @@ echo wp_kses_post( $args['before_title'] . $title . $args['after_title'] );
 		endif;
 		//
     	endwhile;
+    	wp_reset_postdata();
     	endif;
         ?>
     </div>

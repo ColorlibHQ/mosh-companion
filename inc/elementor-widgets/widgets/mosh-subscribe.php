@@ -267,9 +267,6 @@ class Mosh_Subscribe extends Widget_Base {
 
 	protected function render() {
 
-    // mc validation
-    wp_enqueue_script( 'mc-validate');
-            
 
     $settings = $this->get_settings();
     $overlay = '';
@@ -316,12 +313,22 @@ class Mosh_Subscribe extends Widget_Base {
                         }
  
                         // Action url 
-                        $url         = ( !empty( $settings['acurl']['url'] ) ) ? $settings['acurl']['url'] : '';
+                        $url         = ( !empty( $settings['acurl']['url'] ) ) ? trim( $settings['acurl']['url'] ) : '';
+                        // MailChimp's script loads the answer of the form address as a script. So it may
+                        // only run for MailChimp's sign-up address, and only that form gets the id that the
+                        // script looks for. Other forms are sent the normal way and checked by the browser.
+                        $mailchimp   = preg_match( '/\.list-manage[1-9]?\.com$/i', (string) wp_parse_url( $url, PHP_URL_HOST ) )
+                            && preg_match( '#^/subscribe/post/?$#', (string) wp_parse_url( $url, PHP_URL_PATH ) );
+                        $formattr    = '';
+                        if( $mailchimp ){
+                            wp_enqueue_script( 'mc-validate' );
+                            $formattr = ' id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" novalidate';
+                        }
                         $placeholder = ( !empty( $settings['placetext'] ) ) ? $settings['placetext'] : '';
                         $btntext     = ( !empty( $settings['btntext'] ) ) ? $settings['btntext'] : '';
                         ?>
-                        <form action="<?php echo esc_url( $url ); ?>" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-                            <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="<?php echo esc_attr( $placeholder ); ?>">
+                        <form action="<?php echo esc_url( $url ); ?>" method="post"<?php echo $formattr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed text ?> target="_blank">
+                            <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="<?php echo esc_attr( $placeholder ); ?>" required>
 
                             <div id="mce-responses" class="clear">
                                 <div class="response" id="mce-error-response" style="display:none"></div>

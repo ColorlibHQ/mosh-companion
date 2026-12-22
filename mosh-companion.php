@@ -64,7 +64,7 @@ if( ( 'Mosh' ==  $current_theme->get( 'Name' ) ) || ( $is_parent && 'Mosh' == $i
 
     add_action( 'admin_notices', 'mosh_companion_admin_notice', 99 );
     function mosh_companion_admin_notice() {
-        $url = 'https://wordpress.org/themes/mosh/';
+        $url = 'https://colorlib.com/wp/themes/mosh/';
     ?>
         <div class="notice-warning notice">
             <p><?php printf( __( 'In order to use the <strong>Mosh Companion</strong> plugin you have to also install the %1$sMosh Theme%2$s', 'mosh-companion' ), '<a href="'.esc_url( $url ).'" target="_blank">', '</a>' ); ?></p>
